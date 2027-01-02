@@ -1,0 +1,37 @@
+name: 更新のお知らせの確認
+
+# お知らせの仕組みを変える PR で、テストと、最新のリリースでのお試しを動かす。
+# 秘密鍵は渡さないので、投稿はできない。
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/announce*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: テスト
+        working-directory: scripts
+        run: |
+          npm ci --ignore-scripts
+          npm test
+      - name: 最新のリリースでお試し（投稿しない）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+          node scripts/announce.mjs < "$RUNNER_TEMP/release.json"

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@noble/curves": "2.5.2",
+    "@scure/base": "2.5.1"
+  },
+  "devDependencies": {
+    "ws": "8.23.4"
+  }
+}
