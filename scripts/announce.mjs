@@ -10,11 +10,13 @@ import { pathToFileURL } from "node:url";
 import { announcement } from "./announcement.mjs";
 import { npub, publicKey, publish, query, secretKey, sign, valid } from "./nostr.mjs";
 
+// GitHub の実行環境からつながるものだけを置く（r.kojira.io などは、日本の外からと思われる接続を断る）。
 export const RELAYS = [
   "wss://yabu.me",
-  "wss://relay-jp.nostr.wirednet.jp",
-  "wss://r.kojira.io",
+  "wss://x.kojira.io",
+  "wss://relay.nostr.wirednet.jp",
   "wss://nos.lol",
+  "wss://relay.primal.net",
 ];
 
 async function onEach(relays, work, log) {
